@@ -17,12 +17,14 @@ public class PublicacionController {
 
     private PublicacionService publicacionService;
 
+    // Endpoint 14
     // Publicar resultados de un evento finalizado
     @PostMapping
     public PublicacionDTO publicar (@PathVariable Integer id, @RequestParam Integer idUsuario, @Valid @RequestBody PublicacionCreateDTO dto) {
         return publicacionService.publicar(id, dto, idUsuario);
     }
 
+    // Endpoint 15
     @GetMapping
     public List<PublicacionDTO> consultarPublicaciones(@PathVariable Integer id) { return publicacionService.listar(id);}
 }

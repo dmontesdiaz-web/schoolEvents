@@ -16,10 +16,13 @@ import java.util.List;
 public class CatalogoController {
     private CatalogoService service;
 
+
+    // Endpoint 7
     @GetMapping("/categorias")
     public List<CategoriaDTO> consultarCategorias() { return service.listarCategorias();}
 
-    // lugares y sus aforo)
+    // Endpoint 8
+    // consultar lugares y sus aforo
     @GetMapping("/lugares")
     public List<LugarDTO> consultarLugares() {
         return service.listarLugares();

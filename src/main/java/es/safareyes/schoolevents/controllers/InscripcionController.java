@@ -8,7 +8,6 @@ import es.safareyes.schoolevents.entities.TipoInscripcion;
 import es.safareyes.schoolevents.services.InscripcionService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -23,6 +22,7 @@ public class InscripcionController {
 
     private InscripcionService inscripcionService;
 
+    // Endpoint 9
     @PostMapping("/eventos/{id}/inscripciones")
     public InscripcionDTO inscribirse(@PathVariable Integer id,
                                       @RequestParam Integer idUsuario,
@@ -30,6 +30,21 @@ public class InscripcionController {
         return inscripcionService.inscribirse(id, dto.tipo(), idUsuario);
     }
 
+    // Endpoint 10
+    @DeleteMapping("/eventos/{id}/inscripciones/me")
+    public void borrarse(@PathVariable Integer id,
+                         @RequestParam Integer idUsuario) {
+        inscripcionService.borrarse(id, idUsuario);
+    }
+
+    // Endpoint 11
+    @GetMapping("/usuarios/me/eventos")
+    public List<AgendaEventoDTO> consultarAgenda(@RequestParam Integer idUsuario,
+                                                 @RequestParam(required = false) TipoInscripcion tipo) {
+        return inscripcionService.agenda(idUsuario, tipo);
+    }
+
+    // Endpoint 12
     @GetMapping("/eventos/{id}/inscripciones")
     public Page<InscripcionDTO> consultarInscritos(@PathVariable Integer id,
                                                    @RequestParam Integer idUsuario,
@@ -39,6 +54,7 @@ public class InscripcionController {
         return inscripcionService.inscritos(id, idUsuario, pageable);
     }
 
+    //Endpoint 13
     @PatchMapping("/eventos/{id}/inscripciones/{inscripcionId}/asistencia")
     public InscripcionDTO pasarLista(@PathVariable Integer id,
                                      @PathVariable Integer inscripcionId,

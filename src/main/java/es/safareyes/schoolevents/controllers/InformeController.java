@@ -18,6 +18,7 @@ public class InformeController {
 
     private InformeService informeService;
 
+    // Endpoint 16
     @GetMapping("/participacion")
     public List<ParticipacionDTO> consultarParticipantes(@RequestParam LocalDate desde, @RequestParam LocalDate hasta) {
         return informeService.participacion(desde, hasta);

@@ -159,6 +159,29 @@ public class InscripcionService {
         return mapper.toDTO(inscripcion);
     }
 
+    @Transactional
+    public void borrarse(Integer idEvento, Integer idUsuario) {
+
+        Inscripcion inscripcion = inscripcionRepository.findByUsuarioIdAndEventoId(idUsuario, idEvento)
+                .orElseThrow(() -> new ElementoNoEncontrado("No estás inscrito en el evento " + idEvento));
+
+        Evento evento = inscripcion.getEvento();
+        if (evento.getEstado() == EstadoEvento.FINALIZADO) {
+            throw new ReglaNegocioException("No te puedes borrar de un evento que ya ha terminado");
+        }
+
+        // En un evento cancelado no hay plazas que repartir: se borra sin promocionar a nadie
+        Integer posicionLiberada = null;
+        if (evento.getEstado() != EstadoEvento.CANCELADO) {
+            posicionLiberada = liberarPlaza(evento, inscripcion);
+        }
+        inscripcionRepository.delete(inscripcion);
+        log.info("El usuario {} se ha borrado del evento {}", idUsuario, idEvento);
+
+        if (posicionLiberada != null) {
+            adelantarListaEspera(idEvento, posicionLiberada);
+        }
+    }
 
 
     // asignar plaza si queda aforo; si no, al final de la lista de espera
