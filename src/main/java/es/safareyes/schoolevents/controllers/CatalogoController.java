@@ -19,6 +19,9 @@ public class CatalogoController {
     @GetMapping("/categorias")
     public List<CategoriaDTO> consultarCategorias() { return service.listarCategorias();}
 
+    // lugares y sus aforo)
     @GetMapping("/lugares")
-    public List<LugarDTO> consultarLugares() { return service.listarLugares(); }
+    public List<LugarDTO> consultarLugares() {
+        return service.listarLugares();
+    }
 }

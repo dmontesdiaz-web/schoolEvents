@@ -1,8 +1,8 @@
 package es.safareyes.schoolevents.services;
 
 import es.safareyes.schoolevents.entities.*;
-import es.safareyes.schoolevents.repositories.iNotificacionRepository;
-import es.safareyes.schoolevents.repositories.iUsuarioNotificacionRepository;
+import es.safareyes.schoolevents.repositories.INotificacionRepository;
+import es.safareyes.schoolevents.repositories.IUsuarioNotificacionRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -16,8 +16,8 @@ import java.util.UUID;
 @AllArgsConstructor
 @Slf4j
 public class NotificacionService {
-    private iNotificacionRepository repository;
-    private iUsuarioNotificacionRepository usuarioNotificacionRepository;
+    private INotificacionRepository repository;
+    private IUsuarioNotificacionRepository usuarioNotificacionRepository;
 
     @Transactional
     public void notificar(TipoNotificacion tipo, String mensaje, TipoRecurso recurso, Integer recursoId, List<Usuario> destinatarios) {

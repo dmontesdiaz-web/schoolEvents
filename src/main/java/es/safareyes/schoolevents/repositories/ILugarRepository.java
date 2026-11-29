@@ -9,7 +9,4 @@ import java.util.*;
 public interface ILugarRepository extends JpaRepository<Lugar, Integer> {
 
     List<Lugar> findAllByOrderByNombreAsc();
-
-    List<Lugar> findByNombreContainingIgnoreCaseOrCodigoContainingIgnoreCaseOrderByNombreAsc(String nombre,
-                                                                                             String codigo);
 }

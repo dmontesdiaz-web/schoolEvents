@@ -7,15 +7,14 @@ import es.safareyes.schoolevents.excepciones.AccesoDenegado;
 import es.safareyes.schoolevents.excepciones.ElementoNoEncontrado;
 import es.safareyes.schoolevents.excepciones.ReglaNegocioException;
 import es.safareyes.schoolevents.mappers.PublicacionMapper;
-import es.safareyes.schoolevents.repositories.iEventoRepository;
-import es.safareyes.schoolevents.repositories.iInscripcionRepository;
-import es.safareyes.schoolevents.repositories.iPublicacionRepository;
-import es.safareyes.schoolevents.repositories.iUsuarioRepository;
+import es.safareyes.schoolevents.repositories.IEventoRepository;
+import es.safareyes.schoolevents.repositories.IInscripcionRepository;
+import es.safareyes.schoolevents.repositories.IPublicacionRepository;
+import es.safareyes.schoolevents.repositories.IUsuarioRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.cfg.MapperBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,10 +25,10 @@ import java.util.UUID;
 @Slf4j
 public class PublicacionService {
 
-    private iPublicacionRepository repository;
-    private iEventoRepository eventoRepository;
-    private iUsuarioRepository usuarioRepository;
-    private iInscripcionRepository inscripcionRepository;
+    private IPublicacionRepository repository;
+    private IEventoRepository eventoRepository;
+    private IUsuarioRepository usuarioRepository;
+    private IInscripcionRepository inscripcionRepository;
     private NotificacionService notificacionService;
     private PublicacionMapper publicacionMapper;
 
