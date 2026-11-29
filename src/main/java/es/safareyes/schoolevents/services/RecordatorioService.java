@@ -22,7 +22,7 @@ public class RecordatorioService {
     private NotificacionService notificacionService;
 
     @Transactional
-    public int enviarRecordatorio24h() {
+    public int enviarRecordatorios24h() {
         LocalDateTime ahora = LocalDateTime.now();
         LocalDateTime limite = ahora.plusHours(24);
 
