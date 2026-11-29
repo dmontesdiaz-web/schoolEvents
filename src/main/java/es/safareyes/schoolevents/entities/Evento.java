@@ -12,8 +12,8 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "evento")
@@ -74,8 +74,12 @@ public class Evento {
     @JoinColumn(name = "id_organizador", nullable = false)
     private Usuario organizador;
 
-    @OneToMany(mappedBy = "evento", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<EventoCurso> cursos = new ArrayList<>();
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "evento_curso",
+            joinColumns = @JoinColumn(name = "id_evento"),
+            inverseJoinColumns = @JoinColumn(name = "id_curso"))
+    @OrderBy("nombre")
+    private Set<Curso> cursos = new LinkedHashSet<>();
 
     @CreatedDate
     @Column(name = "creado_en", nullable = false, updatable = false)

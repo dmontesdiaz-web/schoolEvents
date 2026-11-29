@@ -1,15 +1,12 @@
 package es.safareyes.schoolevents.repositories;
 
+import es.safareyes.schoolevents.dtos.InscripcionResumenDTO;
 import es.safareyes.schoolevents.dtos.ParticipacionDTO;
-import es.safareyes.schoolevents.entities.EstadoInscripcion;
-import es.safareyes.schoolevents.entities.Inscripcion;
-import es.safareyes.schoolevents.entities.TipoInscripcion;
-import es.safareyes.schoolevents.entities.Usuario;
+import es.safareyes.schoolevents.entities.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -19,16 +16,20 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface iInscripcionRepository extends JpaRepository<Inscripcion, Integer> {
+public interface IInscripcionRepository extends JpaRepository<Inscripcion, Integer> {
 
-    @Query("""
+    // Page en vez de List :)
+    @Query(value = """
             SELECT i FROM Inscripcion i
                 JOIN FETCH i.usuario
                 JOIN FETCH i.evento
             WHERE i.evento.id = :eventoId
-            ORDER BY i.tipo, i.estado, i.posicionEspera, i.creadoEn
+            """,
+            countQuery = """
+            SELECT COUNT(i) FROM Inscripcion i
+            WHERE i.evento.id = :eventoId
             """)
-    List<Inscripcion> buscarInscritosEvento(@Param("eventoId") Integer eventoId);
+    Page<Inscripcion> buscarInscritosEvento(@Param("eventoId") Integer eventoId, Pageable pageable);
 
     // Una inscripción por persona y por evento (RN-04)
     Optional<Inscripcion> findByUsuarioIdAndEventoId(Integer usuarioId, Integer eventoId);
@@ -50,6 +51,26 @@ public interface iInscripcionRepository extends JpaRepository<Inscripcion, Integ
     // Solo pueden publicar los estudiantes con asistencia confirmada.
     boolean existsByUsuarioIdAndEventoIdAndAsistioTrue(Integer usuarioId, Integer eventoId);
 
+    // Plazas confirmadas de eventos publicados que empiezan entre dos días y que aún no tienen el recordatirio de 24 horas
+    @EntityGraph(attributePaths = {"evento", "usuario"})
+    List<Inscripcion> findByEstadoAndRecordatorio24hEnviadoFalseAndEventoEstadoAndEventoFechaInicioBetween(
+            EstadoInscripcion estado, EstadoEvento estadoEvento, LocalDate desde, LocalDate hasta);
+
+    // Lo mismo de arriba pero para el recordatorio de 1h ora
+    @EntityGraph(attributePaths = {"evento", "usuario"})
+    List<Inscripcion> findByEstadoAndRecordatorio1hEnviadoFalseAndEventoEstadoAndEventoFechaInicioBetween(
+            EstadoInscripcion estado, EstadoEvento estadoEvento, LocalDate desde, LocalDate hasta);
+
+    // Cuántos inscritos tiene un evento de cada tipo y estado?
+    @Query("""
+            SELECT new es.safareyes.schoolevents.dtos.InscripcionResumenDTO(i.tipo, i.estado, COUNT(i))
+            FROM Inscripcion i
+            WHERE i.evento.id = :eventoId
+            GROUP BY i.tipo, i.estado
+            ORDER BY i.tipo, i.estado
+            """)
+    List<InscripcionResumenDTO> contarPorTipoYEstado(@Param("eventoId") Integer eventoId);
+
     // Agenda que su evento, el lugar y la categoría en una única consulta
     @Query("""
             SELECT i FROM Inscripcion i
@@ -66,18 +87,21 @@ public interface iInscripcionRepository extends JpaRepository<Inscripcion, Integ
     @Query("SELECT i.usuario FROM Inscripcion i WHERE i.evento.id = :eventoId")
     List<Usuario> findUsuariosInscritos(@Param("eventoId") Integer eventoId);
 
-    // Informe de la participación
+    // Informe de la participación (usando la función de COALESCE)
     @Query(nativeQuery = true, value = """
-            SELECT c.nombre AS categoria, cu.nombre AS curso, COUNT(i.*) AS asistentes
+            SELECT c.nombre AS categoria,
+                   COALESCE(cu.nombre, 'Sin curso') AS curso,
+                   COUNT(i.*) AS asistentes
             FROM inscripcion i
                 JOIN evento e ON e.id = i.id_evento
                 JOIN categoria c ON c.id = e.id_categoria
                 JOIN usuario u ON u.id = i.id_usuario
-                JOIN curso cu ON cu.id = u.id_curso
+                LEFT JOIN curso cu ON cu.id = u.id_curso
             WHERE i.asistio = true
               AND e.estado = 'FINALIZADO'
               AND e.fecha_inicio BETWEEN :desde AND :hasta
-            GROUP BY c.nombre, cu.nombre
-            ORDER BY c.nombre, cu.nombre
+            GROUP BY c.nombre, COALESCE(cu.nombre, 'Sin curso')
+            ORDER BY c.nombre, curso
             """)
-    List<ParticipacionDTO> informeParticipacion(@Param("desde") LocalDate desde, @Param("hasta") LocalDate hasta);}
+    List<ParticipacionDTO> informeParticipacion(@Param("desde") LocalDate desde, @Param("hasta") LocalDate hasta);
+}

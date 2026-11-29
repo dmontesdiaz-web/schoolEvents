@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.util.*;
 
 @Repository
-public interface iCategoriaRepository extends JpaRepository<Categoria, Integer> {
+public interface ICategoriaRepository extends JpaRepository<Categoria, Integer> {
 
     List<Categoria> findAllByOrderByNombreAsc();
 }

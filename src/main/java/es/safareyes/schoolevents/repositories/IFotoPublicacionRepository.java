@@ -7,8 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.*;
 
 @Repository
-public interface iFotoPublicacionRepository extends JpaRepository<FotoPublicacion, Integer> {
+public interface IFotoPublicacionRepository extends JpaRepository<FotoPublicacion, Integer> {
 
-    @Query("SELECT f FROM FotoPublicacion f JOIN FETCH f.publicacion WHERE f.publicacion.id = :publicacionId")
-    List<FotoPublicacion> findFotosDePublicacion(Integer publicacionId);
 }

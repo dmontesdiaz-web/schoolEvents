@@ -23,6 +23,7 @@ public record EventoDetalleDTO(
         CategoriaDTO categoria,
         String organizador,
         List<CursoDTO> cursos,     // vacío = abierto a todo el centro
-        Integer plazasLibres            // lo calcula el servicio
+        Integer plazasLibres,            // lo calcula el servicio
+        List<InscripcionResumenDTO> inscritos
 ) {
 }

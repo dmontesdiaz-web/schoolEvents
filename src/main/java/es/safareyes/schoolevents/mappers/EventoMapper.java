@@ -1,8 +1,9 @@
 package es.safareyes.schoolevents.mappers;
 
 import es.safareyes.schoolevents.dtos.*;
+import es.safareyes.schoolevents.entities.Curso;
 import es.safareyes.schoolevents.entities.Evento;
-import es.safareyes.schoolevents.entities.EventoCurso;
+import es.safareyes.schoolevents.repositories.EventoCalendarioView;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -23,18 +24,12 @@ public interface EventoMapper {
 
     List<EventoResumenDTO> toResumenDTO(List<Evento> eventos);
 
-    @Mapping(source = "lugar.nombre", target = "lugar")
-    @Mapping(source = "categoria.nombre", target = "categoria")
-    @Mapping(source = "categoria.icono", target = "icono")
-    @Mapping(source = "categoria.color", target = "color")
-    EventoCalendarioDTO toCalendarioDTO(Evento evento);
+    EventoCalendarioDTO toCalendarioDTO(EventoCalendarioView fila);
 
     @Mapping(source = "evento.organizador.nombre", target = "organizador")
-    EventoDetalleDTO toDetalleDTO(Evento evento, Integer plazasLibres);
+    EventoDetalleDTO toDetalleDTO(Evento evento, Integer plazasLibres, List<InscripcionResumenDTO> inscritos);
 
-    @Mapping(source = "curso.id", target = "id")
-    @Mapping(source = "curso.nombre", target = "nombre")
-    CursoDTO toCursoDTO(EventoCurso eventoCurso);
+    CursoDTO toCursoDTO(Curso curso);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "codigo", ignore = true)
