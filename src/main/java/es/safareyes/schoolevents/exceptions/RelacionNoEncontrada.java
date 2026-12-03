@@ -1,4 +1,4 @@
-package es.safareyes.schoolevents.excepciones;
+package es.safareyes.schoolevents.exceptions;
 
 // Se usa para cuando no existe un elemento relacionado que llega en el DTO (lugar, categoria, curso...) (404)
 public class RelacionNoEncontrada extends RuntimeException {

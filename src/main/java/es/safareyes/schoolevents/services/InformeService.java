@@ -1,7 +1,7 @@
 package es.safareyes.schoolevents.services;
 
 import es.safareyes.schoolevents.dtos.ParticipacionDTO;
-import es.safareyes.schoolevents.excepciones.ReglaNegocioException;
+import es.safareyes.schoolevents.exceptions.ReglaNegocioException;
 import es.safareyes.schoolevents.repositories.IInscripcionRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -2,8 +2,8 @@ package es.safareyes.schoolevents.services;
 
 import es.safareyes.schoolevents.dtos.*;
 import es.safareyes.schoolevents.entities.*;
-import es.safareyes.schoolevents.especificaciones.EventoSpecificaciones;
-import es.safareyes.schoolevents.excepciones.*;
+import es.safareyes.schoolevents.specifications.EventoSpecificaciones;
+import es.safareyes.schoolevents.exceptions.*;
 import es.safareyes.schoolevents.mappers.EventoMapper;
 import es.safareyes.schoolevents.repositories.*;
 import jakarta.transaction.Transactional;

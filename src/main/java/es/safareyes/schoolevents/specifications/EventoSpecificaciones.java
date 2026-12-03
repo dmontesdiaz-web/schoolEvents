@@ -1,4 +1,4 @@
-package es.safareyes.schoolevents.especificaciones;
+package es.safareyes.schoolevents.specifications;
 
 import es.safareyes.schoolevents.entities.Curso;
 import es.safareyes.schoolevents.entities.EstadoEvento;

@@ -1,10 +1,10 @@
 package es.safareyes.schoolevents.controllers;
 
-import es.safareyes.schoolevents.excepciones.AccesoDenegado;
-import es.safareyes.schoolevents.excepciones.ElementoDuplicado;
-import es.safareyes.schoolevents.excepciones.ElementoNoEncontrado;
-import es.safareyes.schoolevents.excepciones.ReglaNegocioException;
-import es.safareyes.schoolevents.excepciones.RelacionNoEncontrada;
+import es.safareyes.schoolevents.exceptions.AccesoDenegado;
+import es.safareyes.schoolevents.exceptions.ElementoDuplicado;
+import es.safareyes.schoolevents.exceptions.ElementoNoEncontrado;
+import es.safareyes.schoolevents.exceptions.ReglaNegocioException;
+import es.safareyes.schoolevents.exceptions.RelacionNoEncontrada;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
