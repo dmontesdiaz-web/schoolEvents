@@ -23,6 +23,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/api/v1/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/categorias/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/eventos/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/informes/**").permitAll()
                         .anyRequest().authenticated())
                 .build();
     }
