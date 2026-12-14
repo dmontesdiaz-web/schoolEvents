@@ -1,6 +1,10 @@
 package es.safareyes.schoolevents.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.security.core.GrantedAuthority;
@@ -11,6 +15,12 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
+@Entity
+@Table(name = "usuario")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class UsuarioApplication implements UserDetails {
 
     @Id
