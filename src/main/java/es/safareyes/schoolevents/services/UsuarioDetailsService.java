@@ -1,7 +1,8 @@
-package es.safareyes.schoolevents.security;
+package es.safareyes.schoolevents.services;
 
 import es.safareyes.schoolevents.entities.Usuario;
 import es.safareyes.schoolevents.repositories.IUsuarioRepository;
+import es.safareyes.schoolevents.security.UsuarioDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

@@ -8,6 +8,8 @@ import es.safareyes.schoolevents.exceptions.RelacionNoEncontrada;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -50,6 +52,22 @@ public class ErrorGlobalController {
     public ProblemDetail accesoDenegado(AccesoDenegado e) {
         return construir(HttpStatus.FORBIDDEN, "Acceso denegado",
                 e.getMessage());
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    ProblemDetail credencialesIncorrectas(BadCredentialsException e) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "El email o la contraseña no son correctos");
+        problema.setTitle("Credenciales incorrectas");
+        return problema;
+    }
+
+    @ExceptionHandler(DisabledException.class)
+    ProblemDetail cuentaDesactivada(DisabledException e) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.FORBIDDEN, "Esta cuenta está actualmente desactivada.");
+        problema.setTitle("Cuenta desactivada");
+        return problema;
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

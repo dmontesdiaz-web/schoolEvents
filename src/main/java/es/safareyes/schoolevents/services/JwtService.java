@@ -1,16 +1,16 @@
 package es.safareyes.schoolevents.services;
 
-import lombok.Value;
+import es.safareyes.schoolevents.security.UsuarioDetails;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.oauth2.jwt.*;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Service
 public class JwtService {
@@ -20,8 +20,8 @@ public class JwtService {
     private final String emisor;
 
     public JwtService(@Value("${jwt.secreto}") String secreto,
-                      @Value("${jwt.minutos") long minutos,
-                      @Value("${jwt.emisor") String emisor) {
+                      @Value("${jwt.minutos}") long minutos,
+                      @Value("${jwt.emisor}") String emisor) {
 
         SecretKey clave = new SecretKeySpec(secreto.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
 
@@ -35,5 +35,25 @@ public class JwtService {
         this.minutos = minutos;
         this.emisor = emisor;
     }
-    public String generar(UsuarioDetails details)
+    public String generar(UsuarioDetails details) {
+        Instant ahora = Instant.now();
+
+        JwtClaimsSet contenido = JwtClaimsSet.builder()
+                .issuer(emisor)
+                .issuedAt(ahora)
+                .expiresAt(ahora.plus(minutos, ChronoUnit.MINUTES))
+                .subject(details.getUsername())
+                .claim("rol", details.usuario().getRol().name())
+                .claim("nombre", details.usuario().getNombre())
+                .build();
+
+        return codificador.encode(JwtEncoderParameters.from(contenido)).getTokenValue();
+    }
+
+    public Jwt validar(String token) {
+        return decodificador.decode(token);
+    }
+    public long getSegundosDeVida() {
+        return minutos * 60;
+    }
 }
