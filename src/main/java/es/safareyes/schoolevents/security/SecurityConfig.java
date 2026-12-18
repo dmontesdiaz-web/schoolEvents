@@ -1,5 +1,6 @@
 package es.safareyes.schoolevents.security;
 
+import es.safareyes.schoolevents.services.JwtService;
 import es.safareyes.schoolevents.services.UsuarioDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,15 +16,17 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
     @Bean
-    SecurityFilterChain cadenaApi(HttpSecurity http) throws Exception {
+    SecurityFilterChain cadenaApi(HttpSecurity http, JwtService jwtService, UsuarioDetailsService usuarioDetailsService) throws Exception {
         return http
-                .csrf(AbstractHttpConfigurer::disable)
+                .securityMatcher("/api/**")
+                .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/**").permitAll()
@@ -32,6 +35,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/eventos/**").hasAuthority("ESTUDIANTE")
                         .requestMatchers(HttpMethod.GET, "/api/v1/informes/**").permitAll()
                         .anyRequest().authenticated())
+                .addFilterBefore(
+                        new JwtAuthenticationFilter(jwtService, usuarioDetailsService),
+                        UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
